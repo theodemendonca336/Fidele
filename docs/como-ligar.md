@@ -49,20 +49,77 @@ regras para cada pessoa só ver o que é dela.
 3. Em **Redirect URLs**, clique em **Add URL**, cole o endereço da Vercel
    seguido de `/**` (exemplo: `https://fidele-xxxx.vercel.app/**`) e salve.
 
-Pronto. Abra o site, clique em **Entrar**, coloque **o seu e-mail** e
-clique no link que chegar.
+Pronto. Faça as Partes 4 e 5 para o login funcionar para qualquer pessoa.
 
-> O e-mail grátis do Supabase só envia para os e-mails da sua equipe no
-> Supabase e poucos por hora. Para testar, use o seu. Antes de abrir para
-> outras pessoas, ligamos um serviço de e-mail próprio.
+---
+
+## Parte 4. Login com Google (grátis, para qualquer pessoa entrar)
+
+Com o Google, qualquer pessoa com conta Google entra, sem custo e sem
+precisar de serviço de e-mail. Leva uns 15 minutos.
+
+**A. Supabase: copiar o endereço de retorno**
+1. No Supabase, vá em **Authentication** → **Sign In / Providers** →
+   **Google**.
+2. Copie o **Callback URL** que aparece ali (termina em
+   `/auth/v1/callback`). Deixe essa aba aberta.
+
+**B. Google Cloud: criar a credencial**
+1. Entre em **console.cloud.google.com** com a sua conta Google e crie um
+   projeto chamado **Fidele** (menu de projetos no topo → **New project**).
+2. Na busca do topo, digite **Google Auth Platform** e abra.
+   Clique em **Get started** e preencha:
+   - **App name:** Fidèle
+   - **User support email:** o seu e-mail
+   - **Audience:** **External**
+   - **Contact information:** o seu e-mail
+   - Aceite os termos e clique em **Create**.
+3. No menu da esquerda, clique em **Clients** → **Create client**:
+   - **Application type:** **Web application**
+   - **Name:** Fidele site
+   - **Authorized JavaScript origins** → **Add URI**: o endereço do site
+     na Vercel, sem barra no fim (ex.: `https://fidele-xxxx.vercel.app`).
+   - **Authorized redirect URIs** → **Add URI**: cole o Callback URL que
+     você copiou do Supabase.
+   - Clique em **Create**.
+4. Aparecem o **Client ID** e o **Client secret**. Deixe essa janela aberta.
+5. No menu da esquerda, clique em **Audience** e em **Publish app** →
+   **Confirm**. Sem isso, só você consegue entrar. Como o site só pede
+   nome e e-mail, o Google não exige verificação.
+
+**C. Supabase: colar a credencial**
+1. Volte à aba do Supabase (**Google**), ligue **Enable Sign in with
+   Google**, cole o **Client ID** e o **Client secret** e clique em
+   **Save**.
+
+**D. Vercel: mostrar o botão**
+1. Na Vercel, abra o projeto → **Settings** → **Environment Variables**.
+2. Adicione `NEXT_PUBLIC_LOGIN_GOOGLE` com o valor `ligado`.
+3. Faça o **Redeploy** (veja no fim desta página).
+
+Pronto: a página **Entrar** mostra **Entrar com Google** em cima.
+
+## Parte 5. Conta com e-mail e senha (grátis)
+
+A pessoa também pode criar conta no próprio site, com e-mail e senha. Para
+isso funcionar sem serviço de e-mail, o Supabase não pode exigir
+confirmação por e-mail:
+
+1. No Supabase, vá em **Authentication** → **Sign In / Providers** →
+   **Email**.
+2. Deixe **Enable Email provider** ligado.
+3. Desligue **Confirm email** e clique em **Save**.
+
+Assim a conta é criada na hora, sem e-mail nenhum. O preço disso: o site
+não confere se o e-mail existe, e "esqueci a senha" ainda não funciona
+(precisa de e-mail próprio). Se alguém esquecer, você apaga a conta em
+**Authentication** → **Users** e a pessoa cria de novo, ou ela entra com o
+Google.
 
 ---
 
 ## Depois (não precisa agora)
 
-- **Login com Google:** exige criar uma credencial no Google Cloud. Quando
-  quiser, eu passo o passo a passo e depois é só cadastrar
-  `NEXT_PUBLIC_LOGIN_GOOGLE` = `ligado` na Vercel.
 - **IA de verdade:** quando tiver crédito na Anthropic, cadastre
   `ANTHROPIC_API_KEY` na Vercel. A IA só é usada nas marcas cujo checklist
   já foi testado (Etapas 1 e 2); as outras continuam simuladas.

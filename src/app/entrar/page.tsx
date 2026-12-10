@@ -19,9 +19,12 @@ export default async function Entrar({ searchParams }: PageProps<"/entrar">) {
         <div className="pilha-g">
           <div className="pilha">
             <h1 className="titulo">Entrar</h1>
-            <p className="mudo">Sem senha: use o Google ou receba um link no seu e-mail. Conta nova ganha 3 créditos de teste.</p>
+            <p className="mudo">
+              {LOGIN_GOOGLE_LIGADO ? "Use o Google ou crie uma conta com e-mail e senha." : "Entre ou crie uma conta com e-mail e senha."}{" "}
+              Conta nova ganha 3 créditos de teste.
+            </p>
           </div>
-          {params.erro ? <p className="erro">Não foi possível entrar. Peça um novo link e abra no mesmo navegador.</p> : null}
+          {params.erro ? <p className="erro">Não foi possível entrar. Tente de novo.</p> : null}
           {supabaseConfigurado() ? (
             <FormEntrar voltar={voltar} google={LOGIN_GOOGLE_LIGADO} />
           ) : (
