@@ -3,12 +3,23 @@
 import { useState } from "react";
 import { criarClienteNavegador } from "@/lib/supabase/client";
 
-export function FormEntrar({ voltar, google }: { voltar: string; google: boolean }) {
+export function FormEntrar({
+  voltar,
+  google,
+  email: comEmail,
+}: {
+  voltar: string;
+  google: boolean;
+  email: boolean;
+}) {
   const [email, setEmail] = useState("");
-  const [estado, setEstado] = useState<"livre" | "enviando" | "enviado">("livre");
+  const [estado, setEstado] = useState<"livre" | "enviando" | "enviado">(
+    "livre",
+  );
   const [erro, setErro] = useState<string | null>(null);
 
-  const callback = () => `${window.location.origin}/auth/callback?voltar=${encodeURIComponent(voltar)}`;
+  const callback = () =>
+    `${window.location.origin}/auth/callback?voltar=${encodeURIComponent(voltar)}`;
 
   async function entrarComGoogle() {
     setErro(null);
@@ -39,7 +50,9 @@ export function FormEntrar({ voltar, google }: { voltar: string; google: boolean
           "O e-mail grátis do Supabase só envia para e-mails da equipe do projeto. Use o e-mail da sua conta do Supabase ou ligue um e-mail próprio.",
         );
       } else {
-        setErro(`Não foi possível enviar o link. Detalhe técnico: ${error.message}`);
+        setErro(
+          `Não foi possível enviar o link. Detalhe técnico: ${error.message}`,
+        );
       }
       return;
     }
@@ -49,8 +62,9 @@ export function FormEntrar({ voltar, google }: { voltar: string; google: boolean
   if (estado === "enviado") {
     return (
       <div className="aviso">
-        <b>Link enviado para {email}.</b> Abra o e-mail neste mesmo navegador e clique no link para entrar.
-        Se não chegar em alguns minutos, olhe o spam.
+        <b>Link enviado para {email}.</b> Abra o e-mail neste mesmo navegador e
+        clique no link para entrar. Se não chegar em alguns minutos, olhe o
+        spam.
       </div>
     );
   }
@@ -59,21 +73,37 @@ export function FormEntrar({ voltar, google }: { voltar: string; google: boolean
     <div className="pilha">
       {google ? (
         <>
-          <button className="btn btn-largo" onClick={entrarComGoogle} type="button">
+          <button
+            className="btn btn-largo"
+            onClick={entrarComGoogle}
+            type="button"
+          >
             Entrar com Google
           </button>
-          <div className="separador">ou</div>
+          {comEmail ? <div className="separador">ou</div> : null}
         </>
       ) : null}
-      <form className="pilha" onSubmit={enviarLink}>
-        <label className="campo">
-          Seu e-mail
-          <input type="email" required autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="voce@exemplo.com" />
-        </label>
-        <button className={google ? "btn2 btn-largo" : "btn btn-largo"} disabled={estado === "enviando"}>
-          {estado === "enviando" ? "Enviando..." : "Receber link de acesso"}
-        </button>
-      </form>
+      {comEmail ? (
+        <form className="pilha" onSubmit={enviarLink}>
+          <label className="campo">
+            Seu e-mail
+            <input
+              type="email"
+              required
+              autoComplete="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder="voce@exemplo.com"
+            />
+          </label>
+          <button
+            className={google ? "btn2 btn-largo" : "btn btn-largo"}
+            disabled={estado === "enviando"}
+          >
+            {estado === "enviando" ? "Enviando..." : "Receber link de acesso"}
+          </button>
+        </form>
+      ) : null}
       {erro ? <p className="erro">{erro}</p> : null}
     </div>
   );

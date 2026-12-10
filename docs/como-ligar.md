@@ -58,11 +58,59 @@ clique no link que chegar.
 
 ---
 
+## Parte 4. Login com Google (grátis, para qualquer pessoa entrar)
+
+O e-mail grátis do Supabase só entrega para a sua equipe. Com o Google,
+qualquer pessoa com conta Google entra, sem custo. Leva uns 15 minutos.
+
+**A. Supabase: copiar o endereço de retorno**
+1. No Supabase, vá em **Authentication** → **Sign In / Providers** →
+   **Google**.
+2. Copie o **Callback URL** que aparece ali (termina em
+   `/auth/v1/callback`). Deixe essa aba aberta.
+
+**B. Google Cloud: criar a credencial**
+1. Entre em **console.cloud.google.com** com a sua conta Google e crie um
+   projeto chamado **Fidele** (menu de projetos no topo → **New project**).
+2. Na busca do topo, digite **Google Auth Platform** e abra.
+   Clique em **Get started** e preencha:
+   - **App name:** Fidèle
+   - **User support email:** o seu e-mail
+   - **Audience:** **External**
+   - **Contact information:** o seu e-mail
+   - Aceite os termos e clique em **Create**.
+3. No menu da esquerda, clique em **Clients** → **Create client**:
+   - **Application type:** **Web application**
+   - **Name:** Fidele site
+   - **Authorized JavaScript origins** → **Add URI**: o endereço do site
+     na Vercel, sem barra no fim (ex.: `https://fidele-xxxx.vercel.app`).
+   - **Authorized redirect URIs** → **Add URI**: cole o Callback URL que
+     você copiou do Supabase.
+   - Clique em **Create**.
+4. Aparecem o **Client ID** e o **Client secret**. Deixe essa janela aberta.
+5. No menu da esquerda, clique em **Audience** e em **Publish app** →
+   **Confirm**. Sem isso, só você consegue entrar. Como o site só pede
+   nome e e-mail, o Google não exige verificação.
+
+**C. Supabase: colar a credencial**
+1. Volte à aba do Supabase (**Google**), ligue **Enable Sign in with
+   Google**, cole o **Client ID** e o **Client secret** e clique em
+   **Save**.
+
+**D. Vercel: mostrar o botão**
+1. Na Vercel, abra o projeto → **Settings** → **Environment Variables**.
+2. Adicione `NEXT_PUBLIC_LOGIN_GOOGLE` com o valor `ligado`.
+3. Faça o **Redeploy** (veja no fim desta página).
+
+Pronto: a página **Entrar** passa a mostrar só **Entrar com Google**. O
+login por e-mail some, porque não funcionaria para quem é de fora. Quando
+tiver um e-mail próprio, cadastre `NEXT_PUBLIC_LOGIN_EMAIL` = `ligado`
+para trazer ele de volta.
+
+---
+
 ## Depois (não precisa agora)
 
-- **Login com Google:** exige criar uma credencial no Google Cloud. Quando
-  quiser, eu passo o passo a passo e depois é só cadastrar
-  `NEXT_PUBLIC_LOGIN_GOOGLE` = `ligado` na Vercel.
 - **IA de verdade:** quando tiver crédito na Anthropic, cadastre
   `ANTHROPIC_API_KEY` na Vercel. A IA só é usada nas marcas cujo checklist
   já foi testado (Etapas 1 e 2); as outras continuam simuladas.
