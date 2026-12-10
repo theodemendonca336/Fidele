@@ -15,15 +15,19 @@ O resultado de uma Análise: Original, Falsa ou Inconclusivo.
 Veredito em que a Fidèle não afirma nada sobre a peça; o crédito volta. Mandar fotos melhores depois é uma Análise nova, não a continuação desta.
 
 **Certificado**:
-O documento público que nasce de uma Análise com veredito Original, ligado às fotos daquela Análise. Não existe "peça" como coisa separada da Análise. Tem um estado: Válido ou Revogado. A página pública mostra código, marca, tipo de peça, data, fotos e estado; nunca o nome, o e-mail ou a confiança da IA.
+O documento público que nasce de uma Análise com veredito Original, ligado às fotos daquela Análise. Não existe "peça" como coisa separada da Análise. Tem um estado: Válido ou Revogado. A página pública mostra código, marca, tipo de peça, data, fotos e estado; nunca o nome, o e-mail ou a confiança da IA. Um Certificado continua válido quando o checklist da marca muda; só cai por Revogação. Falsa e Inconclusivo nunca têm página pública.
 
 **Revogação**:
-Cancelamento de um Certificado depois de emitido, quando se prova que a peça é réplica. Qualquer pessoa pode reportar um problema pela página pública; o Théo decide. O Certificado não é apagado: a página pública passa a mostrar "Revogado" e a data, e quem pediu a Análise recebe o crédito de volta.
+Cancelamento de um Certificado depois de emitido, quando se prova que a peça é réplica. Qualquer pessoa pode reportar um problema pela página pública; o Théo decide. O Certificado não é apagado: a página pública passa a mostrar "Revogado" e a data, e quem pediu a Análise recebe o crédito de volta. Quem pediu e quem reportou (se deixou e-mail) são avisados por e-mail.
 _Avoid_: cancelar, apagar, excluir certificado
 
 **Contestação**:
-Pedido de quem fez a Análise para rever um veredito Falsa. Decidida pelo Théo, à mão, não pela IA, em até 7 dias. Só o veredito Falsa pode ser contestado, até 30 dias depois da Análise, com fotos extras (comprovante de compra opcional). Contestação aceita devolve o crédito e marca a Análise, mas nunca gera Certificado.
+Pedido de quem fez a Análise para rever um veredito Falsa. Decidida pelo Théo, à mão, não pela IA, em até 7 dias. Só o veredito Falsa pode ser contestado, até 30 dias depois da Análise, com fotos extras (comprovante de compra opcional). Contestação aceita devolve o crédito e marca a Análise, mas nunca gera Certificado; as fotos dela entram na Base de referência e no teste da marca. Quem pediu recebe e-mail com a decisão.
 _Avoid_: reclamação, recurso
+
+**Base de referência**:
+O conhecimento de uma marca enviado à IA em cada Análise: o checklist (pontos críticos e secundários) e fotos de exemplo de peças originais e réplicas.
+_Avoid_: treino, dataset
 
 ## Relationships
 
