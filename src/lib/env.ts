@@ -22,12 +22,6 @@ export function supabaseSecretKey(): string {
 export const LOGIN_GOOGLE_LIGADO =
   process.env.NEXT_PUBLIC_LOGIN_GOOGLE === "ligado";
 
-// O e-mail grátis do Supabase só entrega para a equipe do projeto. Com o
-// Google ligado, o login por e-mail some, a não ser que seja pedido aqui
-// (ex.: depois de ligar um e-mail próprio).
-export const LOGIN_EMAIL_LIGADO =
-  !LOGIN_GOOGLE_LIGADO || process.env.NEXT_PUBLIC_LOGIN_EMAIL === "ligado";
-
 export function iaConfigurada(): boolean {
   return Boolean(process.env.ANTHROPIC_API_KEY);
 }

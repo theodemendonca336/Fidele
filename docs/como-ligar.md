@@ -49,19 +49,14 @@ regras para cada pessoa só ver o que é dela.
 3. Em **Redirect URLs**, clique em **Add URL**, cole o endereço da Vercel
    seguido de `/**` (exemplo: `https://fidele-xxxx.vercel.app/**`) e salve.
 
-Pronto. Abra o site, clique em **Entrar**, coloque **o seu e-mail** e
-clique no link que chegar.
-
-> O e-mail grátis do Supabase só envia para os e-mails da sua equipe no
-> Supabase e poucos por hora. Para testar, use o seu. Antes de abrir para
-> outras pessoas, ligamos um serviço de e-mail próprio.
+Pronto. Faça as Partes 4 e 5 para o login funcionar para qualquer pessoa.
 
 ---
 
 ## Parte 4. Login com Google (grátis, para qualquer pessoa entrar)
 
-O e-mail grátis do Supabase só entrega para a sua equipe. Com o Google,
-qualquer pessoa com conta Google entra, sem custo. Leva uns 15 minutos.
+Com o Google, qualquer pessoa com conta Google entra, sem custo e sem
+precisar de serviço de e-mail. Leva uns 15 minutos.
 
 **A. Supabase: copiar o endereço de retorno**
 1. No Supabase, vá em **Authentication** → **Sign In / Providers** →
@@ -102,10 +97,24 @@ qualquer pessoa com conta Google entra, sem custo. Leva uns 15 minutos.
 2. Adicione `NEXT_PUBLIC_LOGIN_GOOGLE` com o valor `ligado`.
 3. Faça o **Redeploy** (veja no fim desta página).
 
-Pronto: a página **Entrar** passa a mostrar só **Entrar com Google**. O
-login por e-mail some, porque não funcionaria para quem é de fora. Quando
-tiver um e-mail próprio, cadastre `NEXT_PUBLIC_LOGIN_EMAIL` = `ligado`
-para trazer ele de volta.
+Pronto: a página **Entrar** mostra **Entrar com Google** em cima.
+
+## Parte 5. Conta com e-mail e senha (grátis)
+
+A pessoa também pode criar conta no próprio site, com e-mail e senha. Para
+isso funcionar sem serviço de e-mail, o Supabase não pode exigir
+confirmação por e-mail:
+
+1. No Supabase, vá em **Authentication** → **Sign In / Providers** →
+   **Email**.
+2. Deixe **Enable Email provider** ligado.
+3. Desligue **Confirm email** e clique em **Save**.
+
+Assim a conta é criada na hora, sem e-mail nenhum. O preço disso: o site
+não confere se o e-mail existe, e "esqueci a senha" ainda não funciona
+(precisa de e-mail próprio). Se alguém esquecer, você apaga a conta em
+**Authentication** → **Users** e a pessoa cria de novo, ou ela entra com o
+Google.
 
 ---
 
