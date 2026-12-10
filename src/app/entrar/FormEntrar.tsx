@@ -29,11 +29,18 @@ export function FormEntrar({ voltar, google }: { voltar: string; google: boolean
     });
     if (error) {
       setEstado("livre");
-      setErro(
-        error.status === 429
-          ? "Muitos pedidos seguidos. Espere alguns minutos e tente de novo."
-          : "Não foi possível enviar o link. Confira o e-mail.",
-      );
+      const msg = error.message.toLowerCase();
+      if (error.status === 429 || msg.includes("rate limit")) {
+        setErro(
+          "O Supabase só envia alguns e-mails por hora no plano grátis. Espere cerca de 1 hora e tente de novo.",
+        );
+      } else if (msg.includes("not authorized")) {
+        setErro(
+          "O e-mail grátis do Supabase só envia para e-mails da equipe do projeto. Use o e-mail da sua conta do Supabase ou ligue um e-mail próprio.",
+        );
+      } else {
+        setErro(`Não foi possível enviar o link. Detalhe técnico: ${error.message}`);
+      }
       return;
     }
     setEstado("enviado");
